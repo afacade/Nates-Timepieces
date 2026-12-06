@@ -1,6 +1,5 @@
-/* Nate's Timepieces · flagship boutique system, on the Gallery White tokens
-   One set of parts shared by every layout: service line, boutique header, vitrine frames,
-   piece cards, the house index, client care, the advisor, the request desk and the footer. */
+/* Nate's Timepieces · shared styles, on the Gallery White tokens:
+   header, buttons, the request desk, the footer, and the parts each page is built from. */
 
 :root{
   --color-bg:#FFFFFF; --color-surface:#F4F4F2; --color-text:#141414; --color-muted:#5F5F5A;
@@ -40,18 +39,6 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.04}
 .sec{padding-top:var(--gap-section)}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s5);flex-wrap:wrap}
 
-/* mockup notice, with the switch between layouts */
-.notice{background:var(--color-text);color:#fff;font-size:12px;text-align:center;padding:7px 16px}
-.notice a{color:#C9C9C4;border-bottom:1px solid transparent;padding-bottom:1px;margin:0 6px}
-.notice a:hover{color:#fff}
-.notice a[aria-current="page"]{color:var(--color-accent-on-primary);border-color:currentColor}
-
-/* service line: the boutique promise, said once, above the header */
-.svc{border-bottom:1px solid var(--color-border);color:var(--color-muted);font-size:13px}
-.svc .ww{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:36px;padding-top:var(--s2);padding-bottom:var(--s2)}
-.svc a{color:var(--color-text)}
-.svc a:hover{color:var(--color-primary)}
-
 /* boutique header: the house in the middle, the way in on the right; stays with you */
 .hdr{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--color-border)}
 .hdr .ww{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:var(--hdr)}
@@ -61,8 +48,6 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.04}
 .hdr .act{display:flex;justify-content:flex-end;align-items:center;gap:var(--s5)}
 .menu{display:none;background:none;border:0;cursor:pointer;padding:var(--s2) 0}
 .hdr .mob{display:none}
-.piece .case,.piece .go{display:block;width:max-content;max-width:100%}
-.piece .case{width:auto}
 .wm{text-align:center;line-height:1}
 .wm b{display:block;font-family:var(--font-display);font-weight:600;font-size:28px;letter-spacing:.16em;text-transform:uppercase;padding-left:.16em}
 .wm span{display:block;margin-top:6px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--color-muted);padding-left:.34em}
@@ -76,20 +61,6 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.04}
 .btn.sm{min-height:40px;padding:10px 18px}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s5)}
 
-/* vitrine frame: every photograph sits in the same hairline case */
-.case{position:relative;overflow:hidden;background:var(--color-surface);box-shadow:0 0 0 1px var(--color-image-frame)}
-.case img{width:100%;height:100%;object-fit:cover}
-
-/* piece card: photograph, name, one line of detail, one action */
-.piece{display:block}
-.piece .case{aspect-ratio:4/5}
-.piece .case img{transition:transform 1.2s var(--ease)}
-.piece:hover .case img{transform:scale(1.035)}
-.piece .nm{display:block;margin-top:var(--s4);font-family:var(--font-display);font-size:24px;font-weight:600;line-height:1.1}
-.piece .dt{display:block;margin-top:var(--s1);color:var(--color-muted)}
-.piece .go{display:inline-block;margin-top:var(--s3);color:var(--color-primary)}
-.piece:hover .go{border-bottom-width:2px}
-
 /* rail: pieces side by side, moved by hand or by the two arrows */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--col-gap)) / 4);gap:var(--col-gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
@@ -100,35 +71,14 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.04}
 .arrows button:disabled{opacity:.35;cursor:default;border-color:var(--color-border)}
 .arrows svg{width:18px;height:18px}
 
-/* the house index: the brands Nate is asked for most, set as a directory */
-.houses{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) clamp(20px,3vw,44px)}
-.houses a{font-family:var(--font-display);font-size:clamp(26px,2.8vw,38px);font-weight:500;line-height:1.3;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
-.houses a:hover{color:var(--color-primary);border-bottom-color:var(--color-accent)}
-
-/* client care, as a ruled list of terms */
-.care{list-style:none;border-top:1px solid var(--color-rule-strong)}
-.care li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:var(--col-gap);align-items:baseline;padding-top:var(--s5);padding-bottom:var(--s5);border-bottom:1px solid var(--color-border)}
-.care b{font-family:var(--font-display);font-size:clamp(24px,2.2vw,30px);font-weight:500;line-height:1.15}
-.care p{color:var(--color-muted);max-width:34em}
-
-/* the advisor: a person, three ways to reach him */
-.portrait{aspect-ratio:4/5;background:linear-gradient(160deg,#E4E4E0,#C9C9C4);box-shadow:0 0 0 1px var(--color-image-frame)}
-.reach{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);margin-top:var(--s5)}
 .quote blockquote{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(24px,2.4vw,32px);line-height:1.3;text-wrap:balance}
 .quote figcaption{margin-top:var(--s4);color:var(--color-muted)}
 
-/* the request desk: one sentence to Nate */
+/* the request desk: the green band that holds every form */
 .desk{margin-top:var(--gap-section);background:var(--color-primary);color:#fff;padding-top:clamp(80px,10vw,128px);padding-bottom:clamp(80px,10vw,128px)}
 .desk .g{align-items:end}
 .desk :focus-visible{outline-color:var(--color-accent-on-primary)}
 .desk-main{grid-column:1/span 7}
-.madlib{margin-top:var(--s6)}
-.madlib .s{font-family:var(--font-display);font-size:clamp(23px,2.5vw,32px);font-weight:500;line-height:2.05}
-.madlib input{font:inherit;font-style:italic;line-height:1.3;color:#fff;background:transparent;border:0;border-bottom:1px solid var(--color-on-primary-muted);border-radius:0;padding:0 2px;width:9em;max-width:100%;min-width:4ch;vertical-align:baseline}
-@supports (field-sizing:content){.madlib input{field-sizing:content;width:auto}}
-.madlib input::placeholder{color:var(--color-on-primary-muted);opacity:1}
-.madlib input:focus{outline:none;border-bottom:2px solid var(--color-accent-on-primary)}
-.madlib input:focus-visible{outline:2px solid var(--color-accent-on-primary);outline-offset:4px}
 .send{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s5);margin-top:var(--s6)}
 .btn.l{background:#fff;color:var(--color-primary);border-color:#fff}
 .btn.l:hover{background:var(--color-accent-on-primary);border-color:var(--color-accent-on-primary)}
@@ -138,7 +88,6 @@ h2{font-size:clamp(32px,3.4vw,46px);line-height:1.04}
 .desk-steps ol{list-style:none;counter-reset:step;border-top:1px solid var(--color-band-line)}
 .desk-steps li{counter-increment:step;display:grid;grid-template-columns:24px 1fr;gap:var(--s3);align-items:baseline;padding-top:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--color-band-line);font-size:15px;line-height:1.45}
 .desk-steps li::before{content:counter(step);font-family:var(--font-display);font-size:22px;line-height:1;color:var(--color-accent-on-primary)}
-.pay{margin-top:var(--s4);font-size:14px;color:var(--color-on-primary-muted)}
 
 /* the two quieter offers, as ruled rows */
 .ix{border-top:1px solid var(--color-rule-strong)}
@@ -163,8 +112,7 @@ footer{margin-top:var(--s9)}
 
 .mbar{display:none}
 
-/* ── watch-house chapters: one idea a screen, full-bleed, light fields and night ──
-   Imagery is drawn, not photographed: renders of the house watch stand in until a shoot. */
+/* night fields and the chapters of the home page */
 :root{--color-night:#0C1410; --color-on-night:#E9EEEA; --color-on-night-muted:#9DAAA2}
 .night{background:var(--color-night);color:var(--color-on-night)}
 .night p{color:var(--color-on-night-muted)}
@@ -237,8 +185,6 @@ footer{margin-top:var(--s9)}
 
 @media (max-width:860px){
   body{font-size:16px}
-  .svc .ww{justify-content:center}
-  .svc .ph-no{display:none}
   .hdr .ww{grid-template-columns:auto 1fr auto}
   .hdr nav,.hdr .act .btn,.hdr .act .lg{display:none}
   .hdr .wm{grid-column:2;text-align:center}
@@ -248,7 +194,6 @@ footer{margin-top:var(--s9)}
   .wm b{font-size:22px}
   .g{grid-template-columns:minmax(0,1fr)}
   .rail{grid-auto-columns:72%}
-  .care li{grid-template-columns:minmax(0,1fr);row-gap:var(--s2)}
   .desk-main,.desk-steps,.f-brand,.f-buy,.f-con{grid-column:1}
   .desk-steps{margin-top:var(--s7)}
   .ix article{grid-template-columns:minmax(0,1fr);row-gap:var(--s2)}
@@ -260,7 +205,7 @@ footer{margin-top:var(--s9)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
-/* request form: plain labelled fields on the green band (layouts D to G) */
+/* request form: plain labelled fields on the green band */
 .req{margin-top:var(--s6);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
 .req .fld{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
 .req .wide,.req .send,.req .form-note{grid-column:1/-1}
@@ -277,3 +222,60 @@ footer{margin-top:var(--s9)}
 .req .send{margin-top:var(--s2)}
 .form-note{font-size:14px;line-height:1.45;color:var(--color-on-primary-muted);min-height:1.45em;margin:0}
 @media (max-width:600px){.req{grid-template-columns:minmax(0,1fr)}}
+
+/* the menu on phones: the three links drop down under the header */
+@media (max-width:860px){
+  .hdr.open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:#fff;color:var(--color-text);border-bottom:1px solid var(--color-rule-strong);padding:0 var(--gutter) var(--s4)}
+  .hdr.open nav a{padding-top:var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--color-border);font-size:12px}
+  .hdr.over.open{background:#fff;color:var(--color-text);border-bottom-color:var(--color-border)}
+  .hdr.over.open .wm span{color:var(--color-muted)}
+}
+.hdr nav a[aria-current="page"],.foot a[aria-current="page"]{color:var(--color-primary);text-decoration:underline;text-decoration-color:var(--color-accent);text-underline-offset:6px}
+
+/* inner pages: the opening, then the page's own sections */
+.pg{padding-top:clamp(56px,8vw,112px)}
+.pg h1{font-size:clamp(48px,6.2vw,92px);line-height:.98;letter-spacing:-.02em;max-width:11em}
+.pg .lead{margin-top:var(--s5);max-width:26em;font-family:var(--font-display);font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.35}
+.pg .status{margin-top:var(--s5);color:var(--color-muted)}
+.pg .acts{margin-top:var(--s6)}
+.sub-h{margin-bottom:var(--s6)}
+.say .quote{max-width:34em;margin:0 auto}
+
+/* questions and weeks: ruled rows that open in place */
+.faq{padding-top:var(--gap-section)}
+.qa{border-top:1px solid var(--color-rule-strong);padding-top:var(--s5)}
+.qa + .qa{margin-top:var(--s8)}
+.qa h2{grid-column:1/span 4;font-size:clamp(28px,2.6vw,36px)}
+.qa .rows{grid-column:5/-1}
+.acc{border-bottom:1px solid var(--color-border)}
+.acc summary{display:flex;justify-content:space-between;align-items:center;gap:var(--s5);padding-top:var(--s4);padding-bottom:var(--s4);cursor:pointer;list-style:none;font-family:var(--font-display);font-size:clamp(21px,1.8vw,25px);font-weight:500;line-height:1.25;transition:color .2s}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";flex:none;width:14px;height:14px;color:var(--color-accent);background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat;transition:transform .3s var(--ease)}
+.acc[open] summary::after{transform:rotate(45deg)}
+.acc summary:hover{color:var(--color-primary)}
+.acc .a{padding-bottom:var(--s5);max-width:40em;color:var(--color-muted)}
+.acc .a p + p{margin-top:var(--s3)}
+.acc .a p a{color:var(--color-text);border-bottom:1px solid var(--color-accent);padding-bottom:1px}
+.acc .a p a:hover{color:var(--color-primary)}
+.topics{list-style:none;columns:2;column-gap:var(--col-gap)}
+.topics li{break-inside:avoid;padding-top:var(--s2);padding-bottom:var(--s2);border-top:1px solid var(--color-border)}
+
+/* forms on the inner pages: the band sits closer, with a note and other ways to reach Nate */
+.desk.near{margin-top:var(--s8)}
+.desk .intro{margin-top:var(--s4);max-width:32em;color:var(--color-on-primary-muted)}
+.desk-reach{grid-column:9/-1}
+.desk-reach p{color:var(--color-on-primary-muted)}
+.desk-reach ul{list-style:none;margin-top:var(--s3);border-top:1px solid var(--color-band-line)}
+.desk-reach li{border-bottom:1px solid var(--color-band-line)}
+.desk-reach a{display:block;padding-top:var(--s3);padding-bottom:var(--s3);font-size:15px;transition:color .2s}
+.desk-reach a:hover{color:var(--color-accent-on-primary)}
+.req input[type=file]{padding:10px 14px;cursor:pointer;color:var(--color-on-primary-muted);font-size:14px}
+.req input[type=file]::file-selector-button{font:inherit;font-size:11px;font-weight:500;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.5);border-radius:2px;padding:7px 12px;margin-right:12px;cursor:pointer;transition:border-color .2s}
+.req input[type=file]:hover::file-selector-button{border-color:#fff}
+
+@media (max-width:860px){
+  .qa{row-gap:var(--s3)}
+  .qa h2,.qa .rows,.desk-reach{grid-column:1}
+  .desk-reach{margin-top:var(--s7)}
+  .topics{columns:1}
+}

@@ -1,10 +1,10 @@
-// Nate's Timepieces · flagship boutique system: behaviour shared by every layout.
+// Nate's Timepieces · behaviour shared by every page.
 (function () {
   'use strict';
 
-  // Mockup only: keep placeholder links from jumping to the top of the page.
+  // Links still waiting for a page (Terms, Privacy) stay where they are.
   document.querySelectorAll('a[href="#"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
-  // mockup forms go nowhere: keep the page where it is
+  // Forms are not connected to a service yet: keep the page where it is and say so.
   document.querySelectorAll('form').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -23,12 +23,26 @@
     if (model && a.hasAttribute('data-model')) model.value = a.getAttribute('data-model');
   });
 
-  // Any piece or house you choose starts the request with it already written in.
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-watch]');
-    var field = document.getElementById('watch');
-    if (a && field) field.value = a.getAttribute('data-watch');
-  });
+  // Menu on phones: the button shows and hides the main links.
+  var hdr = document.querySelector('.hdr'), menu = hdr && hdr.querySelector('.menu'), nav = hdr && hdr.querySelector('nav');
+  if (menu && nav) {
+    var setOpen = function (open) {
+      hdr.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.textContent = open ? 'Close' : 'Menu';
+    };
+    menu.addEventListener('click', function () { setOpen(!hdr.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hdr.classList.contains('open')) { setOpen(false); menu.focus(); } });
+  }
+
+  // A link to one question or week opens it.
+  function openTarget() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
 
   // A header laid over a night opening turns solid as soon as the page moves,
   // or, over a tall night stage marked data-hdr-night, once that stage has scrolled past.

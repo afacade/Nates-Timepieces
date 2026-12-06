@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sell or consign your watch · Nate’s Timepieces</title>
+<meta name="description" content="Sell your watch to Nate’s Timepieces outright, or consign it. Send the details and a few photos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flagship.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="ww">
+    <nav class="caps" id="site-nav" aria-label="Main"><a href="./#placed">Recently placed</a><a href="sell.html" aria-current="page">Sell or consign</a><a href="mentorship.html">Mentorship</a></nav>
+    <button class="menu caps" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="wm" href="./"><b>Nate’s</b><span>Timepieces · Est. 2021</span></a>
+    <div class="act caps"><a class="lg" href="sms:+12066886734">Text Nate</a><a class="btn p sm" href="./#find">Request a watch</a><a class="mob" href="sms:+12066886734">Text</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="pg w" aria-labelledby="pg-h">
+    <h1 id="pg-h">Sell or consign.</h1>
+    <p class="lead">Nate buys and consigns watches all the time. Tell him what you have, and whether you’d rather sell it outright or have him sell it for you.</p>
+  </section>
+
+  <section class="desk near" id="details" aria-labelledby="sell-h">
+    <div class="w g">
+      <div class="desk-main">
+        <h2 id="sell-h">Tell me about your watch.</h2>
+        <form class="req">
+          <div class="fld"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="fld"><label for="contact">Phone or email</label><input id="contact" name="contact" required></div>
+          <div class="fld"><label for="intent">I’d like to</label><select id="intent" name="intent" required><option value="" selected disabled>Choose one</option><option>Sell it outright</option><option>Consign it</option><option>Not sure yet</option></select></div>
+          <div class="fld"><label for="brand">Brand</label><select id="brand" name="brand"><option value="" selected>Choose a brand</option><option>Rolex</option><option>Audemars Piguet</option><option>Patek Philippe</option><option>Vacheron Constantin</option><option>Omega</option><option>Cartier</option><option>Tudor</option><option>Another brand</option></select></div>
+          <div class="fld"><label for="model">Model or reference <span>(optional)</span></label><input id="model" name="model"></div>
+          <div class="fld"><label for="year">Year <span>(optional)</span></label><input id="year" name="year" inputmode="numeric"></div>
+          <div class="fld"><label for="papers">Box and papers</label><select id="papers" name="papers"><option value="" selected>Choose one</option><option>Box and papers</option><option>Box only</option><option>Papers only</option><option>Neither</option></select></div>
+          <div class="fld"><label for="price">Asking price <span>(optional)</span></label><input id="price" name="price"></div>
+          <div class="fld wide"><label for="photos">Photos <span>(optional)</span></label><input id="photos" name="photos" type="file" accept="image/*" multiple></div>
+          <div class="fld wide"><label for="msg">Anything else <span>(optional)</span></label><textarea id="msg" name="msg" rows="3"></textarea></div>
+          <div class="send">
+            <button class="btn l" type="submit">Send to Nate</button>
+            <a href="sms:+12066886734">or text (206) 688-6734</a>
+          </div>
+          <p class="form-note" role="status" data-msg="This form isn’t connected yet, so nothing was sent. Text Nate at (206) 688-6734."></p>
+        </form>
+      </div>
+      <aside class="desk-reach" aria-label="Other ways to reach Nate">
+        <p class="caps">Rather talk?</p>
+        <ul>
+          <li><a href="sms:+12066886734">Text (206) 688-6734</a></li>
+          <li><a href="tel:+12066886734">Call</a></li>
+          <li><a href="mailto:nate@natestimepieces.com">Email</a></li>
+          <li><a href="https://www.instagram.com/natestimepieces/">Instagram</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="w"><div class="g foot">
+  <div class="f-brand">
+    <a class="wm" href="./"><b>Nate’s</b><span>Timepieces · Est. 2021</span></a>
+    <p>Rolex, Audemars Piguet, Patek Philippe, Omega, Cartier and more.</p>
+  </div>
+  <nav class="f-buy" aria-label="Buying"><a href="./#care">How buying works</a><a href="faq.html">FAQ</a></nav>
+  <div class="f-con"><a href="sms:+12066886734">(206) 688-6734</a><a href="mailto:nate@natestimepieces.com">nate@natestimepieces.com</a><a href="https://www.instagram.com/natestimepieces/">@natestimepieces</a></div>
+  <small>© 2026 Nate’s Timepieces, LLC · Washington &amp; Idaho · Not affiliated with Rolex or any brand we sell. · <a href="#">Terms</a> · <a href="#">Privacy</a></small>
+</div></footer>
+
+<div class="mbar caps"><a class="btn s" href="sms:+12066886734">Text Nate</a><a class="btn p" href="./#find">Request a watch</a></div>
+
+<script src="flagship.js"></script>
+</body>
+</html>
