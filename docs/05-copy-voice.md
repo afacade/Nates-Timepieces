@@ -4,7 +4,9 @@ This is a standing rule. Any time text on the site is added or changed, it is wr
 
 ## How the prompt applies here
 
-**Keep the decisions already made.** Atelier speaks in an assured third person. The request box speaks as Nate, in first person ("Tell me the watch. I'll find it."). Both stay.
+**Keep the decisions already made.** Atelier speaks in an assured third person. Titles over the forms ask or describe ("What are you looking for?").
+
+**Quiet titles.** A title never ends in a period and is never a single word, on any page. Keep the wording plain and the lettering light: Cormorant Garamond 300, in off-white on dark backgrounds. The owner decided this on 23 December 2026.
 
 **Short still wins.** The owner asked for less text, and the home page sits at about 270 words. So the human feel has to come from rhythm, specifics and voice, not from length. "High perplexity" here means the unexpected-but-right word, not the long one.
 
@@ -20,7 +22,7 @@ This is a standing rule. Any time text on the site is added or changed, it is wr
 
 **Keep imperfections small and deliberate.** A fragment, an aside, a line that stops early. Never a typo or a grammar slip: on a luxury site those cost trust.
 
-**Plain words where people act.** Buttons, labels and errors stay clear and predictable ("Request a watch", "Add your phone or email"). The voice lives in headlines, standfirsts and Nate's notes.
+**Plain words where people act.** Buttons, labels and errors stay clear and predictable ("Make a request", "Add your phone or email"). The voice lives in headlines, standfirsts and Nate's notes.
 
 ## Tells to keep out
 

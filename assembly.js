@@ -1,5 +1,5 @@
 // G · Assembly: an unbranded skeleton chronograph in real-time 3D. It starts apart in layers, seen from the side,
-// and assembles as the page scrolls, turning to face the visitor. Units are millimetres; the dial faces +z.
+// and assembles as the page scrolls, making most of a full turn before it faces the visitor. Units are millimetres; the dial faces +z.
 import * as THREE from 'three';
 
 const TAU = Math.PI * 2;
@@ -25,25 +25,27 @@ async function start(section) {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   // a dark studio with a few softboxes: steel reads as dark metal with bright edges, the way a product shot lights it
-  function studio() {
+  function studio(bright) {
     const s = new THREE.Scene();
-    s.add(new THREE.Mesh(new THREE.SphereGeometry(200, 32, 16), new THREE.MeshBasicMaterial({ color: 0x3a423e, side: THREE.BackSide })));
+    s.add(new THREE.Mesh(new THREE.SphereGeometry(200, 32, 16), new THREE.MeshBasicMaterial({ color: bright ? 0x4a5060 : 0x3a3d48, side: THREE.BackSide })));
     function box(w, h, x, y, z, I, tint) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tint || 0xffffff).multiplyScalar(I), side: THREE.DoubleSide }));
       m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
     }
     box(190, 80, 0, 110, 40, 6);                 // overhead
     box(60, 170, -120, 20, 60, 4);             // left strip
-    box(30, 140, 125, 0, -20, 2.4, 0xdcefe4);    // right rim, a little green
+    box(30, 140, 125, 0, -20, 2.4, 0xf6dfe1);    // right rim, a little red
     box(140, 90, 20, 20, 150, 1.1);               // front fill, behind the viewer
     box(180, 30, 0, -100, 60, 0.35);             // a low bounce
+    box(100, 70, -14, 16, -80, 1.6);          // behind, so the case back reads as steel when the watch turns
     return s;
   }
   scene.environment = pmrem.fromScene(studio(), 0.02).texture;
+  const stageEnv = scene.environment, gearEnv = pmrem.fromScene(studio(true), 0.02, 0.1, 1000).texture;   // the movement gets a brighter room
   scene.environmentIntensity = 1;
   const camera = new THREE.PerspectiveCamera(26, 1, 10, 2000);
   const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-60, 90, 120); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xd4e8dc, 1.6); rim.position.set(110, -30, -60); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0xf2dadd, 1.6); rim.position.set(110, -30, -60); scene.add(rim);
   scene.add(new THREE.AmbientLight(0xffffff, 0.12));
 
   // ───────────── helpers ─────────────
@@ -182,7 +184,8 @@ async function start(section) {
   // case back
   const back = part(group(), [0, 0, -12], 0.0, 0.34);
   add(lathe([[0, -6.6], [15.6, -6.6], [16.6, -6.1], [16.9, -5.6], [0, -5.6]]), M.steel, back);
-  add(disc(10.5, 0.2), M.polish, back, 0, 0, -6.7);
+  add(disc(12.2, 0.12, 96), M.plate, back, 0, 0, -6.62);
+  add(extrude(ring(11.9, 12.6), 0.2, 0.05, 96), M.polish, back, 0, 0, -6.8);
 
   // movement: perlage plate, gilt wheels, Geneva-striped bridges, rubies and blued screws
   const mv = part(group(), [0, 0, 5], 0.04, 0.44, -0.5);
@@ -240,6 +243,10 @@ async function start(section) {
     add(disc(0.72, 0.35, 24), M.blued, g);
     const slot = add(new THREE.BoxGeometry(1.5, 0.16, 0.2), M.black, g, 0, 0, 0.12); slot.rotation.z = s[0] * 1.7;
   });
+
+  // a plain polished rim, shown only when the movement is drawn on its own
+  const rimG = group(); rimG.visible = false;
+  add(lathe([[15.7, -4], [17.4, -4], [17.9, -3.2], [17.9, -0.4], [17.3, 0.4], [16.1, 0.4], [15.7, -0.2], [15.7, -4]], 200), M.steel, rimG);
 
   // flange with a printed seconds track
   const flangeT = tex(4096, 256, function (x, w, h) {
@@ -355,6 +362,13 @@ async function start(section) {
     add(new THREE.ExtrudeGeometry(sec, { steps: 160, extrudePath: path, curveSegments: 6 }), M.leather, g);
     const lin = new THREE.Shape(); lin.moveTo(-9.7, -1.72); lin.lineTo(9.7, -1.72); lin.lineTo(9.7, -1.45); lin.lineTo(-9.7, -1.45);
     add(new THREE.ExtrudeGeometry(lin, { steps: 160, extrudePath: path }), M.lining, g);
+    // a rounded tip, so the strap finishes instead of stopping
+    const tip = group(g), end = path.getPointAt(1), dir = path.getTangentAt(1), ax = new THREE.Vector3(1, 0, 0);
+    tip.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ax, dir, new THREE.Vector3(0, -dir.z, dir.y)));
+    tip.position.copy(end);
+    const round = new THREE.Shape(); round.absellipse(0, 0, 10, 9, 0, Math.PI, false);
+    add(extrude(round, 3.15, 0, 32), M.leather, tip, 0, -0.05, -1.45);
+    add(extrude(round, 0.27, 0, 32), M.lining, tip, 0, -0.05, -1.72).scale.set(0.97, 0.97, 1);
     const n = 46, st = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.2, 1.05), M.stitch, n * 2);
     const m4 = new THREE.Matrix4(), X = new THREE.Vector3(1, 0, 0), B = new THREE.Vector3(), T = new THREE.Vector3(), P = new THREE.Vector3();
     let k = 0;
@@ -376,6 +390,9 @@ async function start(section) {
   // ───────────── motion ─────────────
   const ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   const clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+  const TURN = 5.3;                                         // radians, about 300 degrees
+  const turnEase = function (t) { return 0.7 * t + 0.3 * Math.sin(t * Math.PI / 2); };
+  let leaving = 0;
   function assemble(p) {
     parts.forEach(function (q) {
       const e = 1 - ease(clamp((p - q.a) / (q.b - q.a)));
@@ -384,14 +401,15 @@ async function start(section) {
       if (q.tilt) q.obj.rotation.x = q.tilt * e;
     });
     const k = ease(p);
-    W.rotation.set(0.3 - 0.16 * k + py, -1.05 + 0.83 * k + px, -0.14 * (1 - k));
+    // the turn runs at an even pace over the whole stage, and carries on a little as the watch scrolls away
+    W.rotation.set(0.3 - 0.16 * k + py, -0.22 - TURN * (1 - turnEase(p)) + 0.5 * leaving + px, -0.14 * (1 - k));
     pivot.position.set(frame.x + frame.shift * (1 - k), frame.y + 6 * (1 - k), 0);
     camera.position.z = frame.dist * (1 + frame.zoom * (1 - k));   // on a phone, step back while the parts are spread
   }
 
   const frame = { x: 0, y: 0, dist: 200, shift: 19, zoom: 0 };
   function fit() {
-    const w = section.clientWidth, h = window.innerHeight;
+    const w = section.clientWidth, h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const t = Math.tan(camera.fov / 2 * Math.PI / 180), wide = camera.aspect >= 1;
@@ -400,7 +418,7 @@ async function start(section) {
     camera.updateProjectionMatrix();
     const halfW = dist * t * camera.aspect, halfH = dist * t;
     frame.x = wide ? halfW * 0.22 : 0;
-    frame.y = wide ? halfH * 0.04 : halfH * 0.2;
+    frame.y = wide ? halfH * 0.04 : halfH * 0.3;
     frame.dist = dist; frame.shift = wide ? 19 : 11; frame.zoom = wide ? 0 : 0.3;
   }
 
@@ -421,12 +439,54 @@ async function start(section) {
     balance.rotation.z = reduce ? 0 : 4.1 * Math.sin(now / 1000 * TAU * 4);
     wheels.forEach(function (w) { if (w.speed) w.g.rotation.z = now / 1000 * w.speed; });
   }
+  // The movement in the "Seen by Nate" section: the same model, drawn into a corner of the same WebGL canvas and copied across.
+  const gearBox = document.querySelector('.gears'), gearCv = gearBox && gearBox.querySelector('canvas');
+  const gearCtx = gearCv && !reduce ? gearCv.getContext('2d') : null;
+  const gearCam = new THREE.PerspectiveCamera(22, 1, 10, 500);
+  const size = new THREE.Vector2();
+  function drawGears(now) {
+    const t = now / 1000, dpr = renderer.getPixelRatio();
+    renderer.getSize(size);
+    const css = Math.min(gearBox.clientWidth, size.x, size.y), px2 = Math.round(css * dpr);
+    if (!px2) return;
+    if (gearCv.width !== px2) gearCv.width = gearCv.height = px2;
+    // much faster than a real watch, so the eye can follow the train from the barrel to the balance
+    const spin = [0.35, -0.6, 0.9, -1.6, -0.5, 0.7];
+    wheels.forEach(function (w, i) { w.g.rotation.z = t * spin[i]; });
+    barrel.rotation.z = -t * 0.18; ratchet.rotation.z = -t * 0.18; colW.rotation.z = t * 0.25;
+    balance.rotation.z = 2.2 * Math.sin(t * TAU * 0.8);
+    fork.rotation.z = 0.12 * Math.sign(Math.sin(t * TAU * 0.8));
+    const hidden = W.children.filter(function (o) { return o !== mv && o !== rimG && o.visible; });
+    hidden.forEach(function (o) { o.visible = false; });
+    rimG.visible = true;
+    const mp = mv.position.clone(), mr = mv.rotation.z;
+    mv.position.set(0, 0, 0); mv.rotation.z = 0;
+    pivot.position.set(0, 0, 0);
+    W.rotation.set(-0.16 + 0.05 * Math.sin(t * 0.4), 0.14 * Math.sin(t * 0.3), 0);
+    gearCam.position.set(0, 0, 100);
+    renderer.setViewport(0, 0, css, css); renderer.setScissor(0, 0, css, css); renderer.setScissorTest(true);
+    scene.environment = gearEnv; scene.environmentIntensity = 0.6;
+    renderer.render(scene, gearCam);
+    scene.environment = stageEnv; scene.environmentIntensity = 1;
+    gearCtx.clearRect(0, 0, px2, px2);
+    gearCtx.drawImage(canvas, 0, canvas.height - px2, px2, px2, 0, 0, px2, px2);
+    renderer.setScissorTest(false); renderer.setViewport(0, 0, size.x, size.y);
+    hidden.forEach(function (o) { o.visible = true; });
+    rimG.visible = false;
+    mv.position.copy(mp); mv.rotation.z = mr;
+    barrel.rotation.z = ratchet.rotation.z = colW.rotation.z = fork.rotation.z = 0;
+    gearBox.classList.add('live');
+  }
+  const seen = { stage: true, gears: false };
   function frameLoop(now) {
     if (!running) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     target = progress();
     shown = shown < 0 ? target : shown + (target - shown) * (1 - Math.exp(-dt * 7));
     px += (tpx - px) * (1 - Math.exp(-dt * 3)); py += (tpy - py) * (1 - Math.exp(-dt * 3));
+    if (seen.gears) drawGears(now);
+    if (!seen.stage) { requestAnimationFrame(frameLoop); return; }
+    leaving = reduce ? 0 : clamp(1 - section.getBoundingClientRect().bottom / window.innerHeight);
     assemble(shown);
     tickClock(now);
     renderer.render(scene, camera);
@@ -441,6 +501,10 @@ async function start(section) {
     const r = section.getBoundingClientRect();
     tpx = ((e.clientX - r.left) / r.width - 0.5) * 0.12; tpy = ((e.clientY - r.top) / window.innerHeight - 0.5) * 0.08;
   });
-  new IntersectionObserver(function (es) { run(es[0].isIntersecting); }).observe(section);
+  function watchFor(el, key) {
+    new IntersectionObserver(function (es) { seen[key] = es[es.length - 1].isIntersecting; run(seen.stage || seen.gears); }).observe(el);
+  }
+  watchFor(section, 'stage');
+  if (gearCtx) watchFor(gearBox, 'gears');
   run(true);
 }

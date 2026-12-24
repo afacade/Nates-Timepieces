@@ -13,14 +13,29 @@
     });
   });
 
-  // A house or a piece the visitor picks is chosen in the request form for them.
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-brand]');
-    if (!a) return;
-    var brand = document.getElementById('brand'), intent = document.getElementById('intent'), model = document.getElementById('model');
-    if (brand) brand.value = a.getAttribute('data-brand');
-    if (intent && !intent.value) intent.value = 'buy';
-    if (model && a.hasAttribute('data-model')) model.value = a.getAttribute('data-model');
+  // A piece picked on another page arrives in the address, and the request form starts with it filled in.
+  document.querySelectorAll('form[data-prefill]').forEach(function (f) {
+    var asked = new URLSearchParams(location.search);
+    ['brand', 'model'].forEach(function (n) {
+      var v = asked.get(n), el = f.elements[n];
+      if (!v || !el) return;
+      if (el.tagName !== 'SELECT' || Array.prototype.some.call(el.options, function (o) { return o.value === v; })) el.value = v;
+    });
+    var kinds = f.querySelectorAll('[name="kind"]');
+    // the brand list is for watches only
+    function sync() {
+      var on = f.querySelector('[name="kind"]:checked');
+      f.querySelectorAll('[data-only]').forEach(function (el) {
+        var off = !!on && el.getAttribute('data-only') !== on.value;
+        el.hidden = off;
+        el.querySelectorAll('input,select').forEach(function (i) { i.disabled = off; });
+      });
+    }
+    kinds.forEach(function (k) {
+      if (k.value === asked.get('kind')) k.checked = true;
+      k.addEventListener('change', sync);
+    });
+    sync();
   });
 
   // Menu on phones: the button shows and hides the main links.
@@ -56,21 +71,4 @@
     window.addEventListener('scroll', setSolid, { passive: true });
     setSolid();
   }
-
-  // Rails: the arrows move one piece at a time and rest at either end.
-  document.querySelectorAll('[data-rail]').forEach(function (wrap) {
-    var rail = wrap.querySelector('.rail'), prev = wrap.querySelector('[data-dir="-1"]'), next = wrap.querySelector('[data-dir="1"]');
-    if (!rail || !prev || !next) return;
-    function step() { var first = rail.firstElementChild; return first ? first.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0) : rail.clientWidth; }
-    function sync() {
-      prev.disabled = rail.scrollLeft < 4;
-      next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4;
-    }
-    [prev, next].forEach(function (b) {
-      b.addEventListener('click', function () { rail.scrollBy({ left: step() * Number(b.getAttribute('data-dir')), behavior: 'smooth' }); });
-    });
-    rail.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
-  });
 })();

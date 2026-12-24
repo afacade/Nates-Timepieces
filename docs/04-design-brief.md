@@ -5,6 +5,8 @@
 
 **Colour scheme: 1 · Gallery White** (white, ink and bottle green, with brass accents), chosen 2026-12-05 from the six options in `palettes.html`. It replaces Atelier's original ivory, which was dropped. Nate's cream-pillow photos are now the only warm colour on the page, framed by a thin hairline.
 
+**Update, 24 December 2026:** the site now uses the red and blue of Nate's logo instead of green and brass: blue `#17357F`, red `#C23B47` for small accents, near-black `#090C18`, and a gradient from blue on the left to red on the right, with dark between them so the middle never turns purple. Buttons and fields stay square with 2px corners; circles are kept for arrows and selectors. Titles are lighter (300). The live values are at the top of `flagship.css`; the green tables below are kept as history.
+
 Two things are borrowed from Direction A, as recommended:
 1. **The first-person request box.** "Tell me the watch. I'll find it at or below market." is the voice of the Find a Watch form and the request block on Home. The rest of the site stays in Atelier's assured third person.
 2. **Nate's signature** (a scanned handwritten "Nate", not a script font) under the About story, echoing the handwritten note that ships with every watch.
