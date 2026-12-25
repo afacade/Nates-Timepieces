@@ -41,7 +41,7 @@ async function start(section) {
     return s;
   }
   scene.environment = pmrem.fromScene(studio(), 0.02).texture;
-  const stageEnv = scene.environment, gearEnv = pmrem.fromScene(studio(true), 0.02, 0.1, 1000).texture;   // the movement gets a brighter room
+  const stageEnv = scene.environment, gearEnv = pmrem.fromScene(studio(true), 0.02, 0.1, 1000).texture;   // the steel and the movement get a brighter room
   scene.environmentIntensity = 1;
   const camera = new THREE.PerspectiveCamera(26, 1, 10, 2000);
   const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-60, 90, 120); scene.add(key);
@@ -139,8 +139,8 @@ async function start(section) {
   }, false, 0.11);
 
   const M = {
-    steel: new THREE.MeshStandardMaterial({ color: 0xdfe2e6, metalness: 1, roughness: 0.3, side: THREE.DoubleSide }),
-    polish: new THREE.MeshStandardMaterial({ color: 0xf0f2f4, metalness: 1, roughness: 0.1, side: THREE.DoubleSide }),
+    steel: new THREE.MeshStandardMaterial({ color: 0xdfe2e6, metalness: 1, roughness: 0.3, envMap: gearEnv, envMapIntensity: 0.6, side: THREE.DoubleSide }),
+    polish: new THREE.MeshStandardMaterial({ color: 0xf0f2f4, metalness: 1, roughness: 0.1, envMap: gearEnv, envMapIntensity: 0.6, side: THREE.DoubleSide }),
     bridge: new THREE.MeshStandardMaterial({ color: 0xffffff, map: geneva, metalness: 1, roughness: 0.28 }),
     plate: new THREE.MeshStandardMaterial({ color: 0xffffff, map: perlage, metalness: 1, roughness: 0.5 }),
     gold: new THREE.MeshStandardMaterial({ color: 0xe6b85e, metalness: 1, roughness: 0.24 }),
@@ -152,9 +152,8 @@ async function start(section) {
     lume: new THREE.MeshStandardMaterial({ color: 0xf2f5ee, roughness: 0.55, emissive: 0x0b100c }),
     red: new THREE.MeshPhysicalMaterial({ color: 0xc81e2a, metalness: 0.2, roughness: 0.3, clearcoat: 0.6 }),
     black: new THREE.MeshStandardMaterial({ color: 0x0c0d0f, roughness: 0.55 }),
-    leather: new THREE.MeshStandardMaterial({ color: 0x4f2c17, roughness: 0.55, bumpMap: grain, bumpScale: 0.45 }),
-    lining: new THREE.MeshStandardMaterial({ color: 0xc69b6b, roughness: 0.85, bumpMap: grain, bumpScale: 0.3 }),
-    stitch: new THREE.MeshStandardMaterial({ color: 0xece0c8, roughness: 0.8 }),
+    brushed: new THREE.MeshStandardMaterial({ color: 0xd3d7dc, metalness: 1, roughness: 0.42, bumpMap: grain, bumpScale: 0.12, envMap: gearEnv, envMapIntensity: 0.6, side: THREE.DoubleSide }),
+    midlink: new THREE.MeshStandardMaterial({ color: 0xf0f2f4, metalness: 1, roughness: 0.2, envMap: gearEnv, envMapIntensity: 0.75, side: THREE.DoubleSide }),
     glass: new THREE.MeshPhysicalMaterial({ color: 0x000000, metalness: 0, roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 0.7, transparent: true, depthWrite: false,
       // sapphire: only its reflections show. Add light to the colour, leave alpha alone, so the page behind stays visible through it
       blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
@@ -354,38 +353,39 @@ async function start(section) {
     part(p, [Math.cos(0) * 7, 0, 0], 0.34, 0.76, 0);
   });
 
-  // leather strap, curving back around the wrist, with saddle stitching and a tan lining
-  function strap(sign) {
+  // steel bracelet: three links to a row, brushed outside and polished in the middle, tapering to a clasp behind the wrist
+  function bracelet(sign) {
     const g = group(); g.scale.y = sign;
-    const path = new THREE.CatmullRomCurve3([[20.2, -1.2], [28, -2.5], [36, -6.2], [42.4, -12.8], [46.3, -21.5], [47.6, -31.5], [46.6, -43]].map(function (p) { return new THREE.Vector3(0, p[0], p[1]); }));
-    const sec = new THREE.Shape(); sec.moveTo(-10, -1.5); sec.lineTo(10, -1.5); sec.lineTo(10, 1.1); sec.quadraticCurveTo(10, 1.7, 9.2, 1.7); sec.lineTo(-9.2, 1.7); sec.quadraticCurveTo(-10, 1.7, -10, 1.1);
-    add(new THREE.ExtrudeGeometry(sec, { steps: 160, extrudePath: path, curveSegments: 6 }), M.leather, g);
-    const lin = new THREE.Shape(); lin.moveTo(-9.7, -1.72); lin.lineTo(9.7, -1.72); lin.lineTo(9.7, -1.45); lin.lineTo(-9.7, -1.45);
-    add(new THREE.ExtrudeGeometry(lin, { steps: 160, extrudePath: path }), M.lining, g);
-    // a rounded tip, so the strap finishes instead of stopping
-    const tip = group(g), end = path.getPointAt(1), dir = path.getTangentAt(1), ax = new THREE.Vector3(1, 0, 0);
-    tip.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ax, dir, new THREE.Vector3(0, -dir.z, dir.y)));
-    tip.position.copy(end);
-    const round = new THREE.Shape(); round.absellipse(0, 0, 10, 9, 0, Math.PI, false);
-    add(extrude(round, 3.15, 0, 32), M.leather, tip, 0, -0.05, -1.45);
-    add(extrude(round, 0.27, 0, 32), M.lining, tip, 0, -0.05, -1.72).scale.set(0.97, 0.97, 1);
-    const n = 46, st = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.2, 1.05), M.stitch, n * 2);
-    const m4 = new THREE.Matrix4(), X = new THREE.Vector3(1, 0, 0), B = new THREE.Vector3(), T = new THREE.Vector3(), P = new THREE.Vector3();
-    let k = 0;
-    for (let i = 0; i < n; i++) {
-      const t = 0.04 + i / n * 0.94;
-      path.getPointAt(t, P); path.getTangentAt(t, T);
-      B.set(0, -T.z, T.y);
-      [-8.5, 8.5].forEach(function (dx) {
-        m4.makeBasis(X, B, T.clone().negate());
-        m4.setPosition(P.x + dx, P.y + B.y * 1.74, P.z + B.z * 1.74);
-        st.setMatrixAt(k++, m4);
-      });
+    const path = new THREE.CatmullRomCurve3([[20.2, -1.2], [27, -2.6], [33.5, -7], [38, -14.5], [39.5, -24], [37.5, -35], [31.5, -45], [22, -52.5], [11, -56.6], [0, -57.8]].map(function (p) { return new THREE.Vector3(0, p[0], p[1]); }));
+    const len = path.getLength(), rows = 17, pitch = len / rows, clasp = 3;   // the clasp covers the last three rows
+    // one link seen from the side: a rounded bar with a gently domed face, extruded across the wrist
+    function link(l, w) {
+      const h = l / 2 - 0.22, r = 0.8, p = new THREE.Shape();
+      p.moveTo(-h + r, -1.3); p.lineTo(h - r, -1.3); p.quadraticCurveTo(h, -1.3, h, -1.3 + r); p.lineTo(h, 0.7);
+      p.quadraticCurveTo(h, 1.35, h - r, 1.45); p.quadraticCurveTo(0, 1.75, -h + r, 1.45); p.quadraticCurveTo(-h, 1.35, -h, 0.7); p.lineTo(-h, -1.3 + r); p.quadraticCurveTo(-h, -1.3, -h + r, -1.3);
+      const e = new THREE.ExtrudeGeometry(p, { depth: w - 0.4, curveSegments: 8, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.16, bevelSegments: 2 });
+      e.translate(0, 0, -(w - 0.4) / 2);
+      return e;
     }
-    g.add(st);
+    const X = new THREE.Vector3(1, 0, 0), P = new THREE.Vector3(), T = new THREE.Vector3(), B = new THREE.Vector3(), m4 = new THREE.Matrix4();
+    function place(mesh, k, at, dx) {
+      const t = Math.min(1, at / len), taper = 1 - 0.2 * t;
+      path.getPointAt(t, P); path.getTangentAt(t, T); B.set(0, -T.z, T.y);
+      m4.makeBasis(T, B, X); m4.scale(new THREE.Vector3(1, 1, taper)); m4.setPosition(dx * taper, P.y, P.z);
+      mesh.setMatrixAt(k, m4);
+    }
+    const n = rows - clasp;
+    const outer = new THREE.InstancedMesh(link(pitch, 6.5), M.brushed, n * 2), mid = new THREE.InstancedMesh(link(pitch, 6.6), M.midlink, n + 1);
+    for (let i = 0; i < n; i++) { place(outer, i * 2, (i + 0.5) * pitch, -6.7); place(outer, i * 2 + 1, (i + 0.5) * pitch, 6.7); }
+    for (let i = 0; i <= n; i++) place(mid, i, i * pitch, 0);
+    g.add(outer, mid);
+    // half of the clasp: a curved plate that meets the other half behind the wrist
+    const pts = []; for (let i = 0; i <= 12; i++) pts.push(path.getPointAt((n + 0.05 + (clasp - 0.1) * i / 12) / rows));
+    const cs = new THREE.Shape(); cs.moveTo(-8.3, -1.4); cs.lineTo(8.3, -1.4); cs.lineTo(8.7, -1); cs.lineTo(8.7, 1.5); cs.lineTo(8.2, 2); cs.lineTo(-8.2, 2); cs.lineTo(-8.7, 1.5); cs.lineTo(-8.7, -1); cs.closePath();
+    add(new THREE.ExtrudeGeometry(cs, { steps: 40, extrudePath: new THREE.CatmullRomCurve3(pts) }), M.brushed, g);
     return part(g, [0, 8 * sign, -4, -0.18 * sign], 0.0, 0.46, 0);
   }
-  strap(1); strap(-1);
+  bracelet(1); bracelet(-1);
 
   // ───────────── motion ─────────────
   const ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -404,6 +404,8 @@ async function start(section) {
     // the turn runs at an even pace over the whole stage, and carries on a little as the watch scrolls away
     W.rotation.set(0.3 - 0.16 * k + py, -0.22 - TURN * (1 - turnEase(p)) + 0.5 * leaving + px, -0.14 * (1 - k));
     pivot.position.set(frame.x + frame.shift * (1 - k), frame.y + 6 * (1 - k), 0);
+    // on a phone, keep the whole loop of the bracelet in view while it swings round the side
+    if (frame.zoom) pivot.position.x += 24 * Math.min(0, Math.sin(W.rotation.y)) * (1 - Math.pow(p, 4));
     camera.position.z = frame.dist * (1 + frame.zoom * (1 - k));   // on a phone, step back while the parts are spread
   }
 
@@ -413,7 +415,7 @@ async function start(section) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const t = Math.tan(camera.fov / 2 * Math.PI / 180), wide = camera.aspect >= 1;
-    const dist = Math.max((wide ? 54 : 50) / t, (wide ? 64 : 41) / (t * camera.aspect));
+    const dist = Math.max(50 / t, (wide ? 64 : 41) / (t * camera.aspect));
     camera.position.set(0, 0, dist); camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
     const halfW = dist * t * camera.aspect, halfH = dist * t;
