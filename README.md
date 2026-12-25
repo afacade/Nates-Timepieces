@@ -6,7 +6,7 @@ The redesign of natestimepieces.com. It's a static site with no build step.
 
 - `index.html`: the home page. A 3D chronograph puts itself together and turns as you scroll, then shows the visitor's local time. The movement further down is the same 3D model, with its gears running. It ends with a short request form.
 - `jewelry.html`: jewelry by request, with three example pieces and the short form.
-- `catalog.html`: every watch and piece of jewelry, with filters by kind and brand (`catalog.html#jewelry` opens on jewelry). Each piece links to the request form with its details filled in. To add one, copy an `<li>` and set its `data-kind` and `data-brand`; the filters and the count follow.
+- `catalog.html`: every watch and piece of jewelry, with filters by kind and brand (`catalog.html#jewelry` opens on jewelry). Each piece links to the request form with its details filled in. To add one, copy an `<li>`, use a photo about 10 wide by 13 tall with the whole strap in it, and set its `data-kind` and `data-brand`; the filters and the count follow.
 - `request.html`: the full request form. The address can fill it in, for example `request.html?kind=watch&brand=Rolex&model=Datejust`.
 - `faq.html`: the nine questions from the old site, grouped by subject. A link to a question's id (for example `faq.html#payment`) opens that question.
 - `sell.html`: sell or consign, with a form that takes photos.
@@ -26,6 +26,7 @@ Then open http://localhost:8000. Use a local server rather than opening the file
 - `assembly.js`: the 3D watch. It loads three.js 0.170 from the jsDelivr CDN.
 - `renders/`: drawn watch images (the 3D watch's fallback, and the movement).
 - `photos/`: the watch and jewelry photos. All but the two green-dial watches are small crops from Nate's Instagram.
+- `drawings/`: unbranded drawings that stand in for the six watches without photos. Replace each with a real photo.
 - `docs/`: the inventory of the old site, the summary, the design directions, the design brief and the copy guide.
 
 The header and footer are repeated in each page, so change all seven when you change one.
