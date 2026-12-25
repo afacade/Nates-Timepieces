@@ -6,7 +6,7 @@ The redesign of natestimepieces.com. It's a static site with no build step.
 
 - `index.html`: the home page. A 3D chronograph puts itself together and turns as you scroll, then shows the visitor's local time. The movement further down is the same 3D model, with its gears running. It ends with a short request form.
 - `jewelry.html`: jewelry by request, with three example pieces and the short form.
-- `recent.html`: recent pieces, as photos and then a list. Every piece links to the request form with its details filled in.
+- `catalog.html`: every watch and piece of jewelry, with filters by kind and brand (`catalog.html#jewelry` opens on jewelry). Each piece links to the request form with its details filled in. To add one, copy an `<li>` and set its `data-kind` and `data-brand`; the filters and the count follow.
 - `request.html`: the full request form. The address can fill it in, for example `request.html?kind=watch&brand=Rolex&model=Datejust`.
 - `faq.html`: the nine questions from the old site, grouped by subject. A link to a question's id (for example `faq.html#payment`) opens that question.
 - `sell.html`: sell or consign, with a form that takes photos.
@@ -34,7 +34,7 @@ The header and footer are repeated in each page, so change all seven when you ch
 
 - None of the forms on the five pages that have one send anything yet. Connect them to a form service (the brief suggests Netlify Forms, Formspree or Basin). The sell form takes photos, so it needs a service that accepts file uploads.
 - Terms and Privacy still link to `#`. They need Nate's own text; the old Terms page belonged to another business.
-- Confirm the six watch names listed on `recent.html` with Nate. They were read from photos on the old site.
+- Confirm the six watch names without photos on `catalog.html` with Nate, and get photos of them. They were read from photos on the old site.
 - Mentorship: the old page gave two lengths for the follow-up access after the sessions (8 weeks and three months), so the new page leaves the length out. Confirm it, and the entry requirements.
 - Check that the Summit Luxury Goods answer in the FAQ is still current.
 - The green Rolex and AP photos and both Bulgari Serpenti photos look like the brands' own marketing images. Replace them with Nate's own photos, or get permission to use them.

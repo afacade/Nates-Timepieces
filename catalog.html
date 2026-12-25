@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog · Nate’s Timepieces</title>
+<meta name="description" content="Watches and jewelry of the kind Nate finds, from Rolex, Audemars Piguet, Bulgari and more. Ask for one like it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flagship.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="ww">
+    <nav class="caps" id="site-nav" aria-label="Main"><a href="./">Home</a><a href="catalog.html" aria-current="page">Catalog</a><a href="jewelry.html">Jewelry</a><a href="sell.html">Sell or consign</a><a href="mentorship.html">Mentorship</a></nav>
+    <button class="menu caps" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="wm" href="./"><b>Nate’s</b><span>Timepieces · Est. 2021</span></a>
+    <div class="act caps"><a class="lg" href="sms:+12066886734">Text Nate</a><a class="btn p sm" href="request.html">Make a request</a><a class="mob" href="sms:+12066886734">Text</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="pg w" aria-labelledby="pg-h">
+    <h1 id="pg-h">Browse the catalog</h1>
+    <p class="lead">Watches and jewelry of the kind Nate finds. Pick one, and he’ll look for one like it.</p>
+  </section>
+
+  <section class="sec w" aria-label="Pieces" data-catalog>
+    <div class="filters" hidden>
+      <div class="show" role="group" aria-label="Show"><button type="button" data-show="all" aria-pressed="true">All</button><button type="button" data-show="watch" aria-pressed="false">Watches</button><button type="button" data-show="jewelry" aria-pressed="false">Jewelry</button></div>
+      <label class="by">Brand<select id="by-brand"><option value="">Any brand</option></select></label>
+      <p class="count" role="status"></p>
+    </div>
+    <ul class="cards">
+      <li data-kind="watch" data-brand="Audemars Piguet"><a href="request.html?kind=watch&amp;brand=Audemars%20Piguet&amp;model=Royal%20Oak%2C%20perpetual%20calendar%2C%20blue%20ceramic"><span class="ph"><img src="photos/ap-royal-oak-blue.webp" alt="A blue ceramic Royal Oak perpetual calendar, held in a gloved hand" width="686" height="686"></span><h2>Audemars Piguet Royal Oak</h2><p>Perpetual calendar, blue ceramic</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="jewelry" data-brand=""><a href="request.html?kind=jewelry&amp;model=Double%20nail%20bracelet%2C%20white%20gold%20and%20diamonds%2C%20men%E2%80%99s%20XL"><span class="ph"><img src="photos/nail-bracelet.webp" alt="A white gold double nail bracelet with diamonds, held in a white glove" width="666" height="666"></span><h2>Double nail bracelet</h2><p>White gold and diamonds, men’s XL</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="watch" data-brand="Rolex"><a href="request.html?kind=watch&amp;brand=Rolex&amp;model=Datejust%2041%2C%20champagne%20dial%2C%20two-tone"><span class="ph"><img src="photos/rolex-datejust-champagne.webp" alt="A two-tone Rolex Datejust with a champagne dial, held in a hand" width="706" height="706"></span><h2>Rolex Datejust 41</h2><p>Champagne dial, two-tone</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="jewelry" data-brand="Bulgari"><a href="request.html?kind=jewelry&amp;model=Bulgari%20Serpenti%2C%20double-wrap%20bracelet%20watch"><span class="ph"><img src="photos/bulgari-serpenti-steel.webp" alt="A Bulgari Serpenti with a bracelet that wraps the wrist twice" width="652" height="652"></span><h2>Bulgari Serpenti</h2><p>Double-wrap bracelet watch</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="watch" data-brand="Audemars Piguet"><a href="request.html?kind=watch&amp;brand=Audemars%20Piguet&amp;model=Royal%20Oak%2C%20green%20dial"><span class="ph"><img src="photos/ap-royal-oak-green.webp" alt="A Royal Oak with a smoked green dial" width="1320" height="1320" loading="lazy"></span><h2>Audemars Piguet Royal Oak</h2><p>Green dial</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="jewelry" data-brand="Bulgari"><a href="request.html?kind=jewelry&amp;model=Bulgari%20Serpenti%2C%20pearl%20dial"><span class="ph"><img src="photos/bulgari-serpenti-pearl.webp" alt="A diamond-set Bulgari Serpenti on a white wrap strap" width="646" height="646" loading="lazy"></span><h2>Bulgari Serpenti</h2><p>Pearl dial, diamonds, double-wrap strap</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="watch" data-brand="Rolex"><a href="request.html?kind=watch&amp;brand=Rolex&amp;model=Datejust%2C%20green%20dial%2C%20fluted%20bezel"><span class="ph"><img src="photos/rolex-datejust-green.webp" alt="A Rolex Datejust with a green dial and fluted bezel" width="1320" height="1320" loading="lazy"></span><h2>Rolex Datejust</h2><p>Green dial, fluted bezel</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="watch" data-brand="Rolex"><a href="request.html?kind=watch&amp;brand=Rolex&amp;model=GMT-Master%20II%2C%20black%20and%20blue%20bezel%2C%20Jubilee"><span class="ph none" aria-hidden="true"><b>GMT-Master II</b><span>Photo to come</span></span><h2>Rolex GMT-Master II</h2><p>Black and blue bezel, Jubilee</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="watch" data-brand="Rolex"><a href="request.html?kind=watch&amp;brand=Rolex&amp;model=Submariner%20Date%2C%20green%20bezel"><span class="ph none" aria-hidden="true"><b>Submariner Date</b><span>Photo to come</span></span><h2>Rolex Submariner Date</h2><p>Green bezel</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="watch" data-brand="Rolex"><a href="request.html?kind=watch&amp;brand=Rolex&amp;model=Datejust%2041%2C%20blue%20dial%2C%20Jubilee"><span class="ph none" aria-hidden="true"><b>Datejust 41</b><span>Photo to come</span></span><h2>Rolex Datejust 41</h2><p>Blue dial, Jubilee</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="watch" data-brand="Rolex"><a href="request.html?kind=watch&amp;brand=Rolex&amp;model=Oyster%20Perpetual%2C%20red%20dial"><span class="ph none" aria-hidden="true"><b>Oyster Perpetual</b><span>Photo to come</span></span><h2>Rolex Oyster Perpetual</h2><p>Red dial</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="watch" data-brand="Rolex"><a href="request.html?kind=watch&amp;brand=Rolex&amp;model=Oyster%20Perpetual%2C%20green%20dial"><span class="ph none" aria-hidden="true"><b>Oyster Perpetual</b><span>Photo to come</span></span><h2>Rolex Oyster Perpetual</h2><p>Green dial</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-kind="watch" data-brand="Rolex"><a href="request.html?kind=watch&amp;brand=Rolex&amp;model=Air-King%2C%20black%20dial"><span class="ph none" aria-hidden="true"><b>Air-King</b><span>Photo to come</span></span><h2>Rolex Air-King</h2><p>Black dial</p><span class="ask tl">Ask for one like it</span></a></li>
+      <li data-always><a class="else" href="request.html"><b>Something else in mind?</b><span class="tl">Make a request</span></a></li>
+    </ul>
+    <p class="note">These are examples, not a list of what’s in stock.</p>
+  </section>
+
+  <section class="sec w" aria-labelledby="more-h">
+    <div class="sec-head"><h2 id="more-h">Other brands to ask for</h2><a class="disc" href="https://www.instagram.com/natestimepieces/">More on Instagram<span class="o" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></div>
+    <ul class="names"><li><a href="request.html?kind=watch&amp;brand=Patek%20Philippe">Patek Philippe</a></li><li><a href="request.html?kind=watch&amp;brand=Vacheron%20Constantin">Vacheron Constantin</a></li><li><a href="request.html?kind=watch&amp;brand=Omega">Omega</a></li><li><a href="request.html?kind=watch&amp;brand=Cartier">Cartier</a></li><li><a href="request.html?kind=watch&amp;brand=Tudor">Tudor</a></li></ul>
+  </section>
+</main>
+
+<footer class="w"><div class="g foot">
+  <div class="f-brand">
+    <a class="wm" href="./"><b>Nate’s</b><span>Timepieces · Est. 2021</span></a>
+    <p>Rolex, Audemars Piguet, Patek Philippe, Omega, Cartier and more.</p>
+  </div>
+  <nav class="f-buy" aria-label="Buying"><a href="./#care">How buying works</a><a href="catalog.html" aria-current="page">Catalog</a><a href="faq.html">FAQ</a></nav>
+  <div class="f-con"><a href="sms:+12066886734">(206) 688-6734</a><a href="mailto:nate@natestimepieces.com">nate@natestimepieces.com</a><a href="https://www.instagram.com/natestimepieces/">@natestimepieces</a></div>
+  <small>© 2026 Nate’s Timepieces, LLC · Washington &amp; Idaho · Not affiliated with Rolex or any brand we sell. · <a href="#">Terms</a> · <a href="#">Privacy</a></small>
+</div></footer>
+
+<div class="mbar caps"><a class="btn s" href="sms:+12066886734">Text Nate</a><a class="btn p" href="request.html">Make a request</a></div>
+
+<script src="flagship.js"></script>
+</body>
+</html>

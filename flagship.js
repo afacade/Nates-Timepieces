@@ -38,6 +38,41 @@
     sync();
   });
 
+  // Catalog: show one kind, one brand, or both. Without scripts the filters stay hidden and every piece shows.
+  document.querySelectorAll('[data-catalog]').forEach(function (cat) {
+    var bar = cat.querySelector('.filters'), pick = cat.querySelector('select'), count = cat.querySelector('.count');
+    var buttons = Array.prototype.slice.call(cat.querySelectorAll('[data-show]')), items = Array.prototype.slice.call(cat.querySelectorAll('[data-kind]'));
+    var kind = 'all';
+    function fits(li) { return kind === 'all' || li.getAttribute('data-kind') === kind; }
+    function draw() {
+      // only offer brands that have a piece of this kind
+      var had = pick.value, names = [];
+      items.forEach(function (li) { var b = li.getAttribute('data-brand'); if (b && fits(li) && names.indexOf(b) < 0) names.push(b); });
+      pick.length = 1;
+      names.sort().forEach(function (b) { pick.add(new Option(b, b)); });
+      pick.value = names.indexOf(had) < 0 ? '' : had;
+      var n = 0;
+      items.forEach(function (li) {
+        var on = fits(li) && (!pick.value || li.getAttribute('data-brand') === pick.value);
+        li.hidden = !on;
+        if (on) n++;
+      });
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-show') === kind ? 'true' : 'false'); });
+      count.textContent = n + (n === 1 ? ' piece' : ' pieces');
+    }
+    function fromHash() {
+      var h = location.hash;
+      if (h === '#watches') kind = 'watch'; else if (h === '#jewelry') kind = 'jewelry'; else return;
+      draw();
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { kind = b.getAttribute('data-show'); draw(); }); });
+    pick.addEventListener('change', draw);
+    window.addEventListener('hashchange', fromHash);
+    bar.hidden = false;
+    draw();
+    fromHash();
+  });
+
   // Menu on phones: the button shows and hides the main links.
   var hdr = document.querySelector('.hdr'), menu = hdr && hdr.querySelector('.menu'), nav = hdr && hdr.querySelector('nav');
   if (menu && nav) {
